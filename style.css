@@ -189,3 +189,29 @@ h3.big{font-size:clamp(2.2rem,5vw,3.6rem)}
 #categories{padding:3rem 0 4rem}
 .hero:has(+#categories) {padding-bottom:3.5rem}
 .hero h1{padding-top:2rem;max-width:16ch}
+
+/* beautiful home */
+.home .hero{padding-bottom:4rem}
+.home .hero h1{font-size:clamp(2.8rem,7vw,5.6rem);max-width:11ch;padding-top:0}
+.home .hero p{margin-top:1.2rem;max-width:26rem}
+.home .stage{max-width:24rem}
+.badge{aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 50px 90px -30px rgba(0,0,0,.65),inset 0 -14px 34px rgba(20,66,110,.14)}
+.badge img{width:76%;display:block}
+.stage::before{content:"";position:absolute;inset:-12%;background:radial-gradient(circle,rgba(243,123,32,.45),transparent 62%);z-index:-1}
+.stage{position:relative}
+.p1{top:6%;left:-1rem;transform:translateZ(80px);background:#fff;color:var(--ink)}
+.p2{top:46%;right:-1.4rem;transform:translateZ(60px);background:var(--sun);color:var(--ink);animation-delay:-1.3s}
+.p3{bottom:6%;left:.4rem;transform:translateZ(95px);background:#d6ecfb;color:var(--ink);animation-delay:-2.6s}
+.home .stage,.home .btn{animation:up .8s cubic-bezier(.2,.7,.2,1) .25s backwards}
+.cat{gap:.5rem;min-height:0;padding:1rem 1rem 1.6rem}
+.cat .art{border-radius:1.4rem;overflow:hidden;margin-bottom:.8rem}
+.cat .art svg{display:block;width:100%;aspect-ratio:300/170;height:auto}
+.cat b,.cat p,.cat .go2{padding:0 .9rem}
+.cat p{margin-top:0}
+.cat .go2{margin-top:.6rem;text-decoration:none}
+.cat .go2::after{content:" \2192"}
+.cat:hover{box-shadow:0 34px 56px -28px rgba(11,31,51,.55)}
+.cat{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.cat:nth-child(2){animation-delay:.12s}
+.cat:nth-child(3){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){.home .stage,.home .btn,.cat{animation:none}}

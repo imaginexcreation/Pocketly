@@ -94,3 +94,5 @@ form{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg
 .prose p{margin-bottom:.8rem}
 .prose a{color:var(--paddy);font-weight:600}
 .nf{text-align:left}
+
+@media(max-width:760px){.hr>a{display:none}}

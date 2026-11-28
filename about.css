@@ -103,3 +103,24 @@ form{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg
 .top .hr>a{color:var(--ink)}
 .top .lang button{border-color:var(--ink);color:var(--ink)}
 .top .lang [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+
+/* mobile friendly */
+.nv{display:flex;gap:1.2rem}
+.nv a{color:var(--ink);font-weight:600;text-decoration:none}
+.nv a:hover{text-decoration:underline}
+@media(max-width:760px){
+ html{scroll-padding-top:7rem}
+ .top header{flex-wrap:wrap;padding:.5rem 0 0}
+ .hr{display:contents}
+ .logo{order:1}
+ .top .logo img{height:2rem}
+ .lang{order:2;margin-left:auto}
+ .lang button{padding:.4rem 1rem}
+ .nv{order:3;width:100%;justify-content:space-between;gap:.2rem;padding:.2rem 0 .5rem;overflow-x:auto;white-space:nowrap}
+ .nv a{padding:.5rem .6rem;font-size:.95rem}
+ .wrap{padding:0 1.1rem}
+ .pro,.how,.contact{margin:.6rem;border-radius:1.8rem}
+ .hero{border-radius:0 0 1.8rem 1.8rem}
+ section{padding-top:3rem;padding-bottom:3rem}
+ .pro{padding:3rem 0}
+}

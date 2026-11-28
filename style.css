@@ -177,3 +177,15 @@ h3.big{font-size:clamp(2.2rem,5vw,3.6rem)}
 .vid iframe{width:100%;height:100%;border:0}
 #channel .btn{margin-top:1.5rem}
 @media(max-width:760px){.hr>a{display:none}}
+
+/* white top bar */
+.top{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(11,31,51,.08)}
+.top .logo{padding:0;background:none;border-radius:0}
+.top .hr>a{color:var(--ink)}
+.top .lang button{border-color:var(--ink);color:var(--ink)}
+.top .lang [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+
+/* simple home */
+#categories{padding:3rem 0 4rem}
+.hero:has(+#categories) {padding-bottom:3.5rem}
+.hero h1{padding-top:2rem;max-width:16ch}

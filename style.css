@@ -256,3 +256,14 @@ h3.big{font-size:clamp(2.2rem,5vw,3.6rem)}
  .screens figure:nth-child(2){transform:none}
  .scr{min-height:0}
 }
+
+/* store sections */
+.fruit{background:#e0f4e3;color:var(--ink)}
+.age{background:#e8e4ff;color:var(--ink)}
+.fruit .big,.age .big{color:var(--paddy)}
+.fruit .tag,.age .tag{border-color:var(--ink)}
+.vis2{background:#fff;border-radius:2rem;padding:1.2rem;max-width:26rem;justify-self:center;width:100%}
+.vis2 svg{display:block;width:100%;height:auto}
+.tag2.live{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.fruit .btn,.age .btn{margin-top:1.6rem}
+#channel .videos{max-width:52rem}

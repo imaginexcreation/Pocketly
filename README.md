@@ -5,7 +5,7 @@ Static site for GitHub Pages, custom domain imaginexcreation.com.
 ## Files
 - index.html: home with 3 sections (Cartoon, Android Game, Android App)
 - cartoon.html, games.html, apps.html: the three section pages (style.css, script.js)
-- Cartoon videos: in cartoon.html put the YouTube link in the href of id="chan" and the 11-character video id in each data-yt=""
+- Cartoon videos: cartoon.html shows the channel uploads (data-yt-list); use data-yt="VIDEO_ID" for a single video
 - about.html, about.css, about.js: about and contact page (also used by privacy.html and 404.html)
 - privacy.html, 404.html, robots.txt, sitemap.xml, site.webmanifest
 - logo.png, og-image.png, favicon.png, icon-192.png, icon-512.png

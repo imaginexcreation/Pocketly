@@ -27,12 +27,12 @@ if($("rec")){
 }
 $("y").textContent=new Date().getFullYear();
 
-/* YouTube videos: put the 11-character video id in data-yt */
-document.querySelectorAll("[data-yt]").forEach(function(el){
- var id=el.getAttribute("data-yt");
- if(/^[\w-]{11}$/.test(id)){
-  el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
- }
+/* YouTube: data-yt = 11-character video id, data-yt-list = playlist id (uploads playlist starts with UU) */
+document.querySelectorAll("[data-yt],[data-yt-list]").forEach(function(el){
+ var id=el.getAttribute("data-yt")||"",li=el.getAttribute("data-yt-list")||"",src="";
+ if(/^[\w-]{11}$/.test(id))src="https://www.youtube-nocookie.com/embed/"+id;
+ else if(/^[\w-]{10,40}$/.test(li))src="https://www.youtube-nocookie.com/embed/videoseries?list="+li;
+ if(src)el.innerHTML='<iframe src="'+src+'" title="BanglaToon Network" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
 });
 /* channel button: hidden until a youtube.com link is set in its href */
 var ch=$("chan");
@@ -46,6 +46,6 @@ if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:red
   el.addEventListener("pointermove",function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty("--ry",x*k+"deg");t.style.setProperty("--rx",-y*k+"deg")});
   el.addEventListener("pointerleave",function(){t.style.removeProperty("--ry");t.style.removeProperty("--rx")});
  }
- document.querySelectorAll(".scr,.vis,.scene,.receipt,.both li,.cat").forEach(function(el){tilt(el,el,14)});
+ document.querySelectorAll(".scr,.vis,.scene,.receipt,.both li,.cat,.mem").forEach(function(el){tilt(el,el,14)});
  var st=document.querySelector(".stage"),rg=document.querySelector(".rig");if(st&&rg){tilt(st,rg,22)}
 }

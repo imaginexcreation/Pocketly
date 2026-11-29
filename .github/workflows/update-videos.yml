@@ -13,8 +13,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Fetch the latest videos
-        run: python3 scripts/update_videos.py
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, datetime, urllib.request
+          import xml.etree.ElementTree as ET
+
+          CHANNEL_ID = "UC1USCU8YyGKXcuIe-jC5n9w"
+          FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
+          NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+
+          try:
+              path = os.environ.get("FEED_FILE")
+              if path:
+                  data = open(path, "rb").read()
+              else:
+                  req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (imaginexcreation.com video updater)"})
+                  data = urllib.request.urlopen(req, timeout=30).read()
+              root = ET.fromstring(data)
+          except Exception as e:
+              print("Could not read the YouTube feed:", e)
+              sys.exit(1)
+
+          videos = []
+          for entry in root.findall("a:entry", NS)[:12]:
+              vid = entry.findtext("yt:videoId", default="", namespaces=NS)
+              title = entry.findtext("a:title", default="", namespaces=NS).strip()
+              published = entry.findtext("a:published", default="", namespaces=NS)
+              if vid and title:
+                  videos.append({"id": vid, "title": title, "published": published})
+
+          if not videos:
+              print("The feed had no videos")
+              sys.exit(1)
+
+          try:
+              if json.load(open("videos.json", encoding="utf-8")).get("videos") == videos:
+                  print("No change")
+                  sys.exit(0)
+          except FileNotFoundError:
+              pass
+          except ValueError:
+              pass
+
+          out = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "videos": videos}
+          with open("videos.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=1)
+              f.write("\n")
+          print("Wrote", len(videos), "videos")
+          PY
+
       - name: Save videos.json if it changed
         run: |
           git config user.name "github-actions[bot]"
